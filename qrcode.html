@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+            font-family: 'Poppins',sans-serif;
+        }
+        .container{
+            width: 380px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .1);
+            backdrop-filter: blur(12px);
+            box-shadow:0 20px 40px rgba(0,0,0,.4);
+            color:white;
+        }
+        h1{
+            font-size:30px;
+            margin-bottom:20px;
+            letter-spacing:1px;
+        }
+        h1 span{
+            color:#00d4ff;
+        }
+        input{
+            width: 100%;
+            padding: 8px;
+            margin: 15spx 0;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            font-size: 17px;
+            background: rgba(255, 255, 255, .15);
+            color: white;
+        }
+        input::placeholder{
+            color:#ddd;
+        }
+        button{
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background:#00d4ff;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .4s;
+        }
+        button:hover{
+            background: #0099cc;
+            transform: translateY(-4px);
+            box-shadow:0 10px 25px rgba(0,212,255,.4);
+        }
+        #qrcode{
+            margin-top:25px;
+            padding:20px;
+            background:white;
+            border-radius:15px;
+            display:inline-block;
+            transition:.4s;
+        }
+
+        qrcode:hover{
+            transform:scale(1.05);
+        }
+        .container{
+            animation:fade .8s ease;
+        }
+
+        @keyframes fade{
+            from{
+              opacity:0;
+              transform:translateY(40px);
+        }
+        to{
+           opacity:1;
+           transform:translateY(0);
+        }
+    }
+    button:active{
+    transform:scale(.96);
+}
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(80px);
+}
+
+body::before{
+    width:250px;
+    height:250px;
+    background:#00d4ff;
+    top:10%;
+    left:15%;
+}
+
+body::after{
+    width:300px;
+    height:300px;
+    background:#ff4d6d;
+    bottom:10%;
+    right:15%;
+}
+
+#error{
+    color: #ff4d4d;
+    font-size: 14px;
+    margin: 8px 0;
+    height: 18px;
+    font-weight: 500;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>QR Code <span>Generator</span></h1>
+        <input type="text" id="text" placeholder="Enter text or URL">
+        <p id="error"></p>
+        <button onclick="generateQRCode()">Generate QR Code</button>
+        <div id="qrcode">
+            <h1>Here</h1>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        <script>
+            function generateQRCode() {
+
+    const text = document.getElementById("text").value.trim();
+    const qrCodeContainer = document.getElementById("qrcode");
+    const error = document.getElementById("error");
+
+    // Clear previous QR code
+    qrCodeContainer.innerHTML = "";
+
+    // Validation
+    if(text === ""){
+        error.innerHTML = "⚠ Please enter some text or a URL.";
+        return;
+    }
+
+    // Remove error message
+    error.innerHTML = "";
+
+    // Generate QR Code
+    new QRCode(qrCodeContainer, {
+        text: text,
+        width: 150,
+        height: 150
+    });
+}
+    
+        </script>
+</body>
+</html>
